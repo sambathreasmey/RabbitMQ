@@ -1,0 +1,21 @@
+services:
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: rabbitmq_test
+    ports:
+      # The RabbitMQ broker port (where the code connects)
+      - "5672:5672"
+      # The Management UI port (check this in your browser)
+      - "15672:15672"
+    environment:
+      - RABBITMQ_DEFAULT_USER=guest
+      - RABBITMQ_DEFAULT_PASS=guest
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Optional: You can also dockerize your services here, 
+  # but running them locally while the broker is in Docker 
+  # is usually easier for initial debugging.
