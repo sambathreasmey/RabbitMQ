@@ -22,12 +22,9 @@ def process_notification(ch, method, properties, body):
     
     if success:
         print(f"    -> [Success] Message sent.")
-        # 3. Acknowledge the message so RabbitMQ deletes it from the queue
         ch.basic_ack(delivery_tag=method.delivery_tag)
     else:
         print(f"    -> [Failed] Telegram API error.")
-        # If it failed, you could NACK it to send it back to the queue or a Dead Letter Queue
-        # ch.basic_nack(delivery_tag=method.delivery_tag, requeue=False)
 
 def start_worker():
     # Connect to RabbitMQ
@@ -36,9 +33,6 @@ def start_worker():
 
     queue_name = 'telegram_notifications'
     channel.queue_declare(queue=queue_name, durable=True)
-
-    # QoS Prefetch: Tell RabbitMQ not to give more than 1 message to a worker at a time.
-    # This prevents your worker from pulling 500 messages at once and hitting Telegram rate limits.
     channel.basic_qos(prefetch_count=1)
 
     # Listen to the queue

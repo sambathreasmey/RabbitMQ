@@ -47,7 +47,7 @@ def callback(ch, method, properties, body):
         time.sleep(5) # Basic wait before putting it back
         ch.basic_nack(delivery_tag=method.delivery_tag, requeue=True)
     else:
-        # Permanent failure (e.g., user blocked bot), remove from queue
+        # Permanent failure
         ch.basic_ack(delivery_tag=method.delivery_tag)
 
 # RabbitMQ Setup

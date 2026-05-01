@@ -15,7 +15,3 @@ services:
       interval: 10s
       timeout: 5s
       retries: 5
-
-  # Optional: You can also dockerize your services here, 
-  # but running them locally while the broker is in Docker 
-  # is usually easier for initial debugging.

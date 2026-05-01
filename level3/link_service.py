@@ -10,7 +10,6 @@ class NotificationPublisher:
         )
         self.channel = self.connection.channel()
         
-        # Setup Main Queue with 7-day TTL and Dead Letter logic
         args = {
             'x-message-ttl': Config.MESSAGE_TTL,
             'x-dead-letter-exchange': '',

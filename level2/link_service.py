@@ -10,10 +10,10 @@ if __name__ == "__main__":
 
     MY_USER_ID = 762808963 
     
-    print(f"🚀 Blasting 1,000 tasks to RabbitMQ...")
+    print(f"Blasting 1,000 tasks to RabbitMQ...")
     
     # 2. Run the loop inside the open connection
-    for i in range(5):
+    for i in range(1000):
         payload = {
             "user_id": MY_USER_ID, 
             "message": f"<b>Test #{i+1}</b>\nYour RabbitMQ pipeline is working."
@@ -28,4 +28,4 @@ if __name__ == "__main__":
 
     # 3. Close when finished
     connection.close()
-    print("✅ All 1,000 tasks are now sitting in the queue!")
+    print("All 1,000 tasks are now sitting in the queue!")
